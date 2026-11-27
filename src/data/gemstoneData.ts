@@ -33,7 +33,7 @@ export interface GemstoneInfo {
   compatibleGems: string[];
   purificationSteps: string[];
   vedicLore: string;
-  vedastroPrinciple: string;
+  jyotishPrinciple: string;
 }
 
 export interface LagnaGemstoneRecommendation {
@@ -49,7 +49,7 @@ export interface LagnaGemstoneRecommendation {
     planet: PlanetId;
     houseRulership: string;
     why: string;
-    priority: 'Essential (Life Stone / Jeevan Ratna)';
+    priority: 'Essential (Life Stone)';
   };
   luckyStone: {
     gemId: string;
@@ -57,7 +57,7 @@ export interface LagnaGemstoneRecommendation {
     planet: PlanetId;
     houseRulership: string;
     why: string;
-    priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)';
+    priority: 'Highly Auspicious (Lucky Stone)';
   };
   punyaStone: {
     gemId: string;
@@ -65,7 +65,7 @@ export interface LagnaGemstoneRecommendation {
     planet: PlanetId;
     houseRulership: string;
     why: string;
-    priority: 'Intellect & Prosperity (Punya Ratna)';
+    priority: 'Intellect & Prosperity (Punya Stone)';
   };
   yogakarakaStone?: {
     gemId: string;
@@ -145,7 +145,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant the Surya Beej Mantra 108 times facing East before wearing on Sunday sunrise.'
     ],
     vedicLore: 'According to the Garuda Purana, Ruby originated from drops of the divine blood of demon king Vala, sanctified by the Sun god Surya Deva.',
-    vedastroPrinciple: 'Classical Jyotish validates Ruby as the ultimate catalyst for Solar prana. It stimulates the Pingala nadi and restores sovereign confidence in the native.'
+    jyotishPrinciple: 'Classical Jyotish validates Ruby as the ultimate catalyst for Solar prana. It stimulates the Pingala nadi and restores sovereign confidence in the native.'
   },
 
   pearl: {
@@ -194,7 +194,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Chandra Beej Mantra 108 times facing North-West before wearing on Monday.'
     ],
     vedicLore: 'Garuda Purana states that pristine pearls manifested from the sacred teeth of the cosmic being, blessed by Soma (Chandra).',
-    vedastroPrinciple: 'Classical Jyotish models Moon as the mirror of Manas (the subconscious mind). Natural Pearl aligns lunar cycles and stabilizes emotional resonance.'
+    jyotishPrinciple: 'Classical Jyotish models Moon as the mirror of Manas (the subconscious mind). Natural Pearl aligns lunar cycles and stabilizes emotional resonance.'
   },
 
   red_coral: {
@@ -243,7 +243,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Mangal Beej Mantra 108 times facing South before wearing on Tuesday.'
     ],
     vedicLore: 'Born from the vibrant blood marrow of the cosmic celestial body, blessed by Lord Kartikeya (Murugan) and Hanuman.',
-    vedastroPrinciple: 'Classical Jyotish highlights Mars as dynamic execution force. Red Coral infuses primal drive while grounding erratic anxiety into disciplined action.'
+    jyotishPrinciple: 'Classical Jyotish highlights Mars as dynamic execution force. Red Coral infuses primal drive while grounding erratic anxiety into disciplined action.'
   },
 
   emerald: {
@@ -292,7 +292,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Budha Beej Mantra 108 times facing North-East before wearing on Wednesday morning.'
     ],
     vedicLore: 'Formed from the luminous emerald bile of the cosmic being, blessed by Lord Vishnu and Budha Deva for supreme commerce.',
-    vedastroPrinciple: 'Classical Jyotish models Mercury as the neural transmission protocol. Emerald fine-tunes cognitive synapse speed and articulate vocal transmission.'
+    jyotishPrinciple: 'Classical Jyotish models Mercury as the neural transmission protocol. Emerald fine-tunes cognitive synapse speed and articulate vocal transmission.'
   },
 
   yellow_sapphire: {
@@ -341,7 +341,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Brihaspati Beej Mantra 108 times facing North-East before wearing on Thursday sunrise.'
     ],
     vedicLore: 'Manifested from the divine skin of the cosmic being, imbued with the limitless grace and supreme guidance of Brihaspati, guru of the Devas.',
-    vedastroPrinciple: 'Classical Jyotish identifies Jupiter as the primary benefic amplifier of universal grace. Yellow Sapphire expands consciousness and aligns the native with Dharma.'
+    jyotishPrinciple: 'Classical Jyotish identifies Jupiter as the primary benefic amplifier of universal grace. Yellow Sapphire expands consciousness and aligns the native with Dharma.'
   },
 
   diamond: {
@@ -390,7 +390,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Shukra Beej Mantra 108 times facing South-East before wearing on Friday sunrise.'
     ],
     vedicLore: 'Emanated from the indestructible cosmic bones of the celestial being, blessed by Sage Shukracharya with immortal radiance.',
-    vedastroPrinciple: 'Classical Jyotish models Venus as the harmonic vector of beauty and material fulfillment. Diamond refines sensual prana and manifests aesthetic abundance.'
+    jyotishPrinciple: 'Classical Jyotish models Venus as the harmonic vector of beauty and material fulfillment. Diamond refines sensual prana and manifests aesthetic abundance.'
   },
 
   blue_sapphire: {
@@ -441,7 +441,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Shani Beej Mantra 108 times facing West before wearing on Saturday twilight.'
     ],
     vedicLore: 'Born from the radiant cosmic eyes of the celestial being, governed by Lord Shani Deva—the cosmic dispenser of Karmic justice.',
-    vedastroPrinciple: 'Classical Jyotish classifies Blue Sapphire as the highest-intensity quantum catalyst in Jyotish. It accelerates karmic resolution and imposes structural mastery.'
+    jyotishPrinciple: 'Classical Jyotish classifies Blue Sapphire as the highest-intensity quantum catalyst in Jyotish. It accelerates karmic resolution and imposes structural mastery.'
   },
 
   hessonite: {
@@ -490,7 +490,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Rahu Beej Mantra 108 times facing South-West after sunset before wearing.'
     ],
     vedicLore: 'Born from the divine head and essence of Svarbhanu (Rahu) during the cosmic churning of the Ocean of Milk (Samudra Manthan).',
-    vedastroPrinciple: 'Classical Jyotish models Rahu as the boundary-breaking innovation vector. Hessonite filters toxic psychic interference and converts chaotic drive into strategic mastery.'
+    jyotishPrinciple: 'Classical Jyotish models Rahu as the boundary-breaking innovation vector. Hessonite filters toxic psychic interference and converts chaotic drive into strategic mastery.'
   },
 
   cats_eye: {
@@ -539,7 +539,7 @@ export const NAVARATNA_DATA: Record<string, GemstoneInfo> = {
       'Chant Ketu Beej Mantra 108 times facing North-West at twilight before wearing.'
     ],
     vedicLore: 'Born from the divine tail and spiritual torso of the cosmic dragon Ketu, the harbinger of Kaivalya (ultimate liberation).',
-    vedastroPrinciple: 'Classical Jyotish analyzes Ketu as the laser-focused dissolution of material illusion. Cat’s Eye provides razor-sharp spiritual clarity and karmic immunity.'
+    jyotishPrinciple: 'Classical Jyotish analyzes Ketu as the laser-focused dissolution of material illusion. Cat’s Eye provides razor-sharp spiritual clarity and karmic immunity.'
   }
 };
 
@@ -557,7 +557,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mars',
       houseRulership: '1st & 8th Lord',
       why: 'Mars is your Lagna lord (body, vitality, self-identity). Red Coral supercharges your immunity, life stamina, decisive leadership, and protective aura.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'yellow_sapphire',
@@ -565,7 +565,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'jupiter',
       houseRulership: '9th (Bhagya) & 12th Lord',
       why: 'Jupiter owns the 9th house of fortune, higher wisdom, and divine destiny. Wearing Pukhraj unlocks divine fortune, blessings from superiors, and spiritual grace.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'ruby',
@@ -573,7 +573,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'sun',
       houseRulership: '5th Lord (Purva Punya & Intellect)',
       why: 'Sun is the 5th lord of intellect, creativity, memory, and progeny. Ruby activates purva punya, intellectual brilliance, and executive authority.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     strictlyAvoid: [
       { gemId: 'diamond', gemName: 'Diamond / White Sapphire', reason: 'Venus is a prime Maraka (2nd & 7th lord) for Aries Lagna.' },
@@ -599,7 +599,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'venus',
       houseRulership: '1st & 6th Lord',
       why: 'Venus is your Lagna lord. Diamond magnifies magnetic charisma, artistic elegance, physical charm, luxury acquisition, and relationship harmony.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'blue_sapphire',
@@ -607,7 +607,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'saturn',
       houseRulership: '9th (Bhagya) & 10th (Karma) Lord',
       why: 'Saturn is the Supreme Yogakaraka for Taurus, ruling both Kendra (10th) and Trikona (9th). Blue Sapphire unlocks massive career status, wealth, and destiny elevation.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'emerald',
@@ -615,7 +615,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mercury',
       houseRulership: '2nd (Dhana) & 5th (Vidya) Lord',
       why: 'Mercury controls wealth accumulation and intellect. Emerald boosts financial speech, commercial profits, academic genius, and investment fortune.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     yogakarakaStone: {
       gemId: 'blue_sapphire',
@@ -648,7 +648,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mercury',
       houseRulership: '1st & 4th Lord',
       why: 'Mercury is the Lagna lord. Emerald boosts cognitive agility, communicative genius, nervous vitality, commercial foresight, and family happiness.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'blue_sapphire',
@@ -656,7 +656,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'saturn',
       houseRulership: '8th & 9th (Bhagya) Lord',
       why: 'Saturn owns the 9th house of fortune and dharma. Neelam dissolves long-standing obstacles and attracts unexpected fortune and international success.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'diamond',
@@ -664,7 +664,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'venus',
       houseRulership: '5th (Trikona) & 12th Lord',
       why: 'Venus is the auspicious 5th lord of intellect, creativity, and love. Diamond brings creative breakthroughs, academic honors, and relationship bliss.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     strictlyAvoid: [
       { gemId: 'red_coral', gemName: 'Red Coral', reason: 'Mars is an extreme malefic (6th & 11th lord) causing disputes, litigation, and accidents.' },
@@ -690,7 +690,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'moon',
       houseRulership: '1st Lord',
       why: 'Moon is your Lagna lord. Natural Pearl restores emotional equilibrium, mental peace, intuitive insight, and radiant health.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'yellow_sapphire',
@@ -698,7 +698,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'jupiter',
       houseRulership: '6th & 9th (Bhagya) Lord',
       why: 'Jupiter owns the 9th house of divine grace and higher wisdom. Pukhraj attracts academic success, judicial favor, and spiritual illumination.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'red_coral',
@@ -706,7 +706,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mars',
       houseRulership: '5th (Trikona) & 10th (Kendra) Yogakaraka',
       why: 'Mars is the single most powerful Yogakaraka for Cancer. Red Coral unlocks commanding leadership, landed property, career supremacy, and courage.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     yogakarakaStone: {
       gemId: 'red_coral',
@@ -739,7 +739,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'sun',
       houseRulership: '1st Lord',
       why: 'Sun is the sovereign Lagna lord. Ruby bestows regal confidence, physical vitality, administrative prowess, willpower, and royal aura.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'red_coral',
@@ -747,7 +747,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mars',
       houseRulership: '4th (Kendra) & 9th (Bhagya) Yogakaraka',
       why: 'Mars is the Supreme Yogakaraka for Leo. Red Coral unleashes immense fortune, real estate gains, commanding valor, and destiny breakthroughs.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'yellow_sapphire',
@@ -755,7 +755,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'jupiter',
       houseRulership: '5th (Vidya) & 8th Lord',
       why: 'Jupiter owns the 5th house of intellect and Purva Punya. Pukhraj brings scholarly honors, blessed progeny, strategic wisdom, and spiritual depth.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     yogakarakaStone: {
       gemId: 'red_coral',
@@ -788,7 +788,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mercury',
       houseRulership: '1st & 10th Lord',
       why: 'Mercury is both Lagna and Karma lord. Emerald provides razor-sharp critical analysis, business mastery, professional authority, and nervous vitality.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'diamond',
@@ -796,7 +796,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'venus',
       houseRulership: '2nd (Dhana) & 9th (Bhagya) Lord',
       why: 'Venus is the auspicious 9th lord of fortune and 2nd lord of wealth. Diamond unlocks luxurious fortune, liquid wealth, and refined artistic success.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'blue_sapphire',
@@ -804,7 +804,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'saturn',
       houseRulership: '5th (Vidya) & 6th Lord',
       why: 'Saturn owns the 5th house of intellect and Purva Punya. Neelam grants disciplined focus, technical mastery, and victory over competitive examinations.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     strictlyAvoid: [
       { gemId: 'red_coral', gemName: 'Red Coral', reason: 'Mars is a toxic Dusthana lord (3rd & 8th lord) causing accidents, chronic surgery, and disputes.' },
@@ -830,7 +830,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'venus',
       houseRulership: '1st & 8th Lord',
       why: 'Venus is your Lagna lord. Diamond magnifies magnetic beauty, diplomatic charisma, romantic fulfillment, and bodily vitality.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'emerald',
@@ -838,7 +838,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mercury',
       houseRulership: '9th (Bhagya) & 12th Lord',
       why: 'Mercury owns the 9th house of fortune and dharma. Emerald attracts auspicious opportunities, commercial brilliance, and international travels.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'blue_sapphire',
@@ -846,7 +846,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'saturn',
       houseRulership: '4th (Kendra) & 5th (Trikona) Yogakaraka',
       why: 'Saturn is the Supreme Yogakaraka for Libra. Blue Sapphire unleashes massive real estate gains, profound intellectual prowess, and societal authority.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     yogakarakaStone: {
       gemId: 'blue_sapphire',
@@ -879,7 +879,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mars',
       houseRulership: '1st & 6th Lord',
       why: 'Mars is your Lagna lord. Red Coral shields against hidden enemies, grants fearless determination, overcomes obstacles, and boosts physical stamina.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'pearl',
@@ -887,7 +887,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'moon',
       houseRulership: '9th (Bhagya) Lord',
       why: 'Moon is the auspicious 9th lord of fortune and divine blessings. Natural Pearl brings spiritual peace, luck in travel, and emotional healing.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'yellow_sapphire',
@@ -895,7 +895,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'jupiter',
       houseRulership: '2nd (Dhana) & 5th (Vidya) Lord',
       why: 'Jupiter owns wealth accumulation and intellect. Yellow Sapphire attracts massive liquid wealth, wise speech, noble children, and spiritual foresight.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     strictlyAvoid: [
       { gemId: 'diamond', gemName: 'Diamond / White Sapphire', reason: 'Venus is a severe Maraka and Dusthana lord (7th & 12th lord).' },
@@ -922,7 +922,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'jupiter',
       houseRulership: '1st & 4th Lord',
       why: 'Jupiter is your Lagna lord. Yellow Sapphire amplifies universal wisdom, physical vitality, philosophical authority, mental serenity, and domestic happiness.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'ruby',
@@ -930,7 +930,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'sun',
       houseRulership: '9th (Bhagya) Lord',
       why: 'Sun is the 9th lord of fortune and divine dharma. Ruby opens royal doors, fosters leadership status, and guarantees unshakeable luck and fatherly blessings.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'red_coral',
@@ -938,7 +938,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mars',
       houseRulership: '5th (Vidya) & 12th Lord',
       why: 'Mars owns the 5th house of intellect and Purva Punya. Red Coral accelerates academic brilliance, competitive victory, and spiritual dynamism.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     strictlyAvoid: [
       { gemId: 'diamond', gemName: 'Diamond / White Sapphire', reason: 'Venus is a severe functional malefic (6th & 11th lord) triggering debt and health issues.' },
@@ -964,7 +964,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'saturn',
       houseRulership: '1st & 2nd Lord',
       why: 'Saturn is both Lagna and Dhana lord. Blue Sapphire provides rock-solid stamina, strategic patience, wealth consolidation, and social prestige.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'emerald',
@@ -972,7 +972,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mercury',
       houseRulership: '6th & 9th (Bhagya) Lord',
       why: 'Mercury is the 9th lord of fortune. Emerald clears legal hurdles, boosts trade/IT profits, and brings unexpected strokes of luck.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'diamond',
@@ -980,7 +980,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'venus',
       houseRulership: '5th (Trikona) & 10th (Kendra) Yogakaraka',
       why: 'Venus is the undisputed Supreme Yogakaraka for Capricorn. Diamond unleashes massive professional elevation, creative genius, luxury, and marital bliss.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     yogakarakaStone: {
       gemId: 'diamond',
@@ -1014,7 +1014,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'saturn',
       houseRulership: '1st & 12th Lord',
       why: 'Saturn is your Lagna lord. Blue Sapphire grants visionary innovation, mental stamina, psychic protection, and immense professional authority.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'diamond',
@@ -1022,7 +1022,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'venus',
       houseRulership: '4th (Kendra) & 9th (Bhagya) Yogakaraka',
       why: 'Venus is the Supreme Yogakaraka for Aquarius. Diamond manifests immense real estate assets, domestic happiness, divine fortune, and luxury.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'emerald',
@@ -1030,7 +1030,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mercury',
       houseRulership: '5th (Vidya) & 8th Lord',
       why: 'Mercury owns the 5th house of intellect and research. Emerald brings analytical brilliance, lucrative investments, and occult knowledge.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     yogakarakaStone: {
       gemId: 'diamond',
@@ -1064,7 +1064,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'jupiter',
       houseRulership: '1st & 10th Lord',
       why: 'Jupiter is both Lagna and Karma lord. Yellow Sapphire establishes profound spiritual wisdom, leadership authority, family prosperity, and radiant health.',
-      priority: 'Essential (Life Stone / Jeevan Ratna)'
+      priority: 'Essential (Life Stone)'
     },
     luckyStone: {
       gemId: 'red_coral',
@@ -1072,7 +1072,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'mars',
       houseRulership: '2nd (Dhana) & 9th (Bhagya) Lord',
       why: 'Mars is the magnificent 9th lord of fortune and 2nd lord of wealth. Red Coral brings tremendous financial fortune, courage, and divine protection.',
-      priority: 'Highly Auspicious (Lucky Stone / Bhagya Ratna)'
+      priority: 'Highly Auspicious (Lucky Stone)'
     },
     punyaStone: {
       gemId: 'pearl',
@@ -1080,7 +1080,7 @@ export const LAGNA_RECOMMENDATIONS: Record<number, LagnaGemstoneRecommendation> 
       planet: 'moon',
       houseRulership: '5th (Vidya) Lord',
       why: 'Moon is the 5th lord of intellect, creativity, and Purva Punya. Natural Pearl bestows poetic genius, emotional serenity, and noble children.',
-      priority: 'Intellect & Prosperity (Punya Ratna)'
+      priority: 'Intellect & Prosperity (Punya Stone)'
     },
     strictlyAvoid: [
       { gemId: 'diamond', gemName: 'Diamond / White Sapphire', reason: 'Venus is an extreme functional malefic (3rd & 8th lord) triggering longevity and health crises.' },

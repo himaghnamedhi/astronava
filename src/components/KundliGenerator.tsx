@@ -40,6 +40,7 @@ import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas-pro';
 import { useAuth } from '../context/AuthContext';
 import { SkeletonLoader } from './common/SkeletonLoader';
+import { notificationService } from '../services/notificationService';
 
 import { HouseNumber, PlanetId, ChartStyle } from '../types/astrology.ts';
 import { 
@@ -76,6 +77,7 @@ import { AllDivisionalChartsGrid } from './astrology/AllDivisionalChartsGrid';
 import { PlanetHouseMeaningsView } from './astrology/PlanetHouseMeaningsView';
 import { VedicRemediesDossier } from './astrology/VedicRemediesDossier';
 import { AiKundliSummaryView } from './astrology/AiKundliSummaryView';
+import { HouseByHouseReadingView } from './astrology/HouseByHouseReadingView';
 import { PrintableKundliDossier } from './reports/PrintableKundliDossier';
 
 export interface RecentKundliItem {
@@ -564,15 +566,40 @@ export const KundliGenerator: React.FC<KundliGeneratorProps> = ({
     }
 
     if (!birthDetails.name.trim()) {
-      setFormError('Please enter the native\'s full name.');
+      const msg = 'Please enter the native\'s full name.';
+      setFormError(msg);
+      notificationService.error(msg);
       return;
     }
-    if (!birthDetails.dob) {
-      setFormError('Please select the date of birth.');
+    if (!birthDetails.dob || isNaN(new Date(birthDetails.dob).getTime())) {
+      const msg = 'Please enter a valid date of birth.';
+      setFormError(msg);
+      notificationService.error(msg);
+      return;
+    }
+    const yearNum = parseInt(birthDetails.dob.split('-')[0], 10);
+    if (isNaN(yearNum) || yearNum < 1800 || yearNum > 2100) {
+      const msg = 'Birth year must be between 1800 and 2100.';
+      setFormError(msg);
+      notificationService.error(msg);
+      return;
+    }
+    if (typeof birthDetails.latitude !== 'number' || isNaN(birthDetails.latitude) || birthDetails.latitude < -90 || birthDetails.latitude > 90) {
+      const msg = 'Invalid geographic latitude. Must be between -90° and +90°.';
+      setFormError(msg);
+      notificationService.error(msg);
+      return;
+    }
+    if (typeof birthDetails.longitude !== 'number' || isNaN(birthDetails.longitude) || birthDetails.longitude < -180 || birthDetails.longitude > 180) {
+      const msg = 'Invalid geographic longitude. Must be between -180° and +180°.';
+      setFormError(msg);
+      notificationService.error(msg);
       return;
     }
     if (!birthDetails.tob) {
-      setFormError('Please enter the exact time of birth (24h format, e.g. 14:30).');
+      const msg = 'Please enter the exact time of birth (24h format, e.g. 14:30).';
+      setFormError(msg);
+      notificationService.error(msg);
       return;
     }
 

@@ -33,8 +33,14 @@ export const GemstoneReportPage: React.FC<GemstoneReportPageProps> = ({
   const punyaGem = NAVARATNA_DATA[currentLagnaData.punyaStone.gemId] || null;
 
   return (
-    <div className="a4-report-page bg-white text-stone-900 border border-stone-200 shadow-md mx-auto relative flex flex-col justify-between p-6 sm:p-7">
-      <div className="border-2 border-amber-900/50 rounded-xl p-4 sm:p-5 flex-1 flex flex-col justify-between relative bg-[#FCFBF9]">
+    <div
+      className="print-page-a4 pdf-report-page bg-white text-stone-900 mx-auto relative box-border overflow-hidden print:m-0 print:border-none print:shadow-none shadow-xl border border-stone-300 w-[794px] h-[1123px] max-h-[1123px] flex flex-col justify-between p-6 sm:p-7"
+      style={{
+        pageBreakAfter: 'always',
+        pageBreakInside: 'avoid',
+      }}
+    >
+      <div className="border-2 border-amber-900/50 rounded-xl p-4 sm:p-5 flex-1 flex flex-col justify-between relative bg-[#FCFBF9] overflow-hidden">
         
         {/* Corner Filigree Marks */}
         <span className="absolute top-1 left-1.5 text-amber-900/40 text-xs font-serif select-none">❖</span>
@@ -53,11 +59,8 @@ export const GemstoneReportPage: React.FC<GemstoneReportPageProps> = ({
           </div>
 
           <h1 className="text-xl sm:text-2xl font-black font-vedic text-amber-950 tracking-tight leading-tight">
-            OFFICIAL VEDIC GEMSTONE PRESCRIPTION &amp; DOSAGE
+            Astronava Gemstone Prescription
           </h1>
-          <p className="text-[10px] text-stone-600 max-w-xl mx-auto mt-0.5">
-            Prescribed according to Classical Brihat Samhita &amp; Jataka Parijata Ayurvedic-Astrological Principles
-          </p>
 
           {/* Native Demographics & Weight-Based Scientific Dosage */}
           <div className="mt-2.5 pt-2 border-t border-amber-900/20 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px] bg-white/90 p-2.5 rounded-lg border border-amber-900/15 text-left">
@@ -291,20 +294,15 @@ export const GemstoneReportPage: React.FC<GemstoneReportPageProps> = ({
               This Vedic Gemstone Prescription is formulated on astrological functional benefics and native physiological mass. All gemstones must be 100% natural, unheated, untreated, and certified by an accredited gemological laboratory.
             </p>
           </div>
-          <div className="col-span-4 flex flex-col items-center justify-center p-2 rounded-lg border border-amber-900/30 bg-amber-50/40 text-center">
-            <div className="w-8 h-8 rounded-full border border-amber-900/40 flex items-center justify-center mb-0.5 bg-white">
-              <Sparkles className="w-4 h-4 text-amber-800" />
-            </div>
-            <span className="font-bold text-amber-950 text-[9.5px] font-vedic">Certified Gem Prescription</span>
-            <span className="text-[8px] text-stone-500 font-mono">ID: RC-{selectedLagna}L-{Math.abs(Math.round(bodyWeightKg * 108))}</span>
+          <div className="col-span-4 flex flex-col items-center justify-center p-3 rounded-lg border border-amber-900/30 bg-amber-50/40 text-center">
+            <span className="font-black text-amber-950 text-base tracking-widest font-vedic uppercase">Astronava</span>
+            <span className="text-[9px] text-amber-800 font-serif tracking-widest">ASTROLOGY &amp; RATNA CHIKITSA</span>
           </div>
         </div>
 
         {/* Page Footer */}
-        <div className="pt-2 border-t border-amber-900/30 flex items-center justify-between text-[9.5px] text-stone-500">
-          <span>Astronava • Vedic Gemstone Prescription &amp; Ratna Chikitsa</span>
-          <span className="font-semibold text-stone-700">Himaghna Medhi • Vedic Jyotish Calculations</span>
-          <span className="font-bold text-amber-950">Page 1 of 1</span>
+        <div className="pt-2 border-t border-amber-900/30 text-center text-[10px] text-stone-600 font-serif font-bold tracking-widest">
+          astronava.com
         </div>
       </div>
     </div>

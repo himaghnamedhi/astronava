@@ -17,6 +17,8 @@ import {
   onSnapshot
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { CompleteKundliData } from '../data/vedicEphemeris';
+import { sanitizeString } from '../utils/sanitize';
 
 // Initialize Firebase App
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
@@ -337,6 +339,59 @@ export async function deleteAiSummary(userId: string, summaryId: string): Promis
     await deleteDoc(doc(db, 'users', userId, 'aiSummaries', summaryId));
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export interface StoredKundliChart {
+  id: string;
+  userId: string;
+  nativeName: string;
+  lagnaSign: string;
+  birthDetails: any;
+  kundliData: CompleteKundliData;
+  createdAt: any;
+}
+
+/**
+ * Securely save a user's calculated Kundli chart to their Firestore profile subcollection
+ */
+export async function saveUserKundliChart(userId: string, kundliData: CompleteKundliData): Promise<string> {
+  const chartId = `kundli_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
+  const path = `users/${userId}/kundliCharts/${chartId}`;
+  const payload = {
+    id: chartId,
+    userId,
+    nativeName: sanitizeString(kundliData.birthDetails?.name || 'Auspicious Native'),
+    lagnaSign: kundliData.lagnaSignName || '',
+    birthDetails: kundliData.birthDetails,
+    kundliData,
+    createdAt: serverTimestamp(),
+  };
+
+  try {
+    await setDoc(doc(db, 'users', userId, 'kundliCharts', chartId), payload);
+    return chartId;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+/**
+ * Retrieve all saved Kundli charts for the authenticated user across sessions
+ */
+export async function getUserKundliCharts(userId: string): Promise<StoredKundliChart[]> {
+  const path = `users/${userId}/kundliCharts`;
+  try {
+    const q = query(collection(db, 'users', userId, 'kundliCharts'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    const list: StoredKundliChart[] = [];
+    snap.forEach((d) => {
+      list.push(d.data() as StoredKundliChart);
+    });
+    return list;
+  } catch (error) {
+    console.warn('Could not query user Kundli charts:', error);
+    return [];
   }
 }
 

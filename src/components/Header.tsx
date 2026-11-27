@@ -123,6 +123,14 @@ export const Header: React.FC<HeaderProps> = ({
       icon: SpellCheck,
       tab: 'name-correction',
     },
+    {
+      id: '3d-temple',
+      name: '3D Vedic Temple',
+      category: 'core',
+      tagline: 'Immersive PBR 3D celestial observatory & Navagraha orrery',
+      icon: Sparkles,
+      tab: '3d-temple',
+    },
   ];
 
   const filteredServices = servicesList.filter((s) => {
@@ -131,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
     return s.name.toLowerCase().includes(q) || s.tagline.toLowerCase().includes(q);
   });
 
-  const isServicesActive = ['generator', 'horoscope', 'match', 'profile', 'numerology', 'name-correction', 'builder'].includes(activeTab);
+  const isServicesActive = ['generator', 'horoscope', 'match', 'profile', 'numerology', 'name-correction', 'builder', '3d-temple'].includes(activeTab);
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-amber-900/10 shadow-xs w-full max-w-full">

@@ -135,6 +135,7 @@ interface FullAstrologyReportModalProps {
   kundliData: CompleteKundliData;
   initialYears?: 1 | 2 | 3 | 5;
   initialFocusedSection?: string;
+  reportId?: number | string;
 }
 
 export const FullAstrologyReportModal: React.FC<FullAstrologyReportModalProps> = ({
@@ -143,6 +144,7 @@ export const FullAstrologyReportModal: React.FC<FullAstrologyReportModalProps> =
   kundliData,
   initialYears = 3,
   initialFocusedSection = 'sec-1-summary',
+  reportId,
 }) => {
   const safeInitialYears: 1 | 2 | 3 | 5 = (initialYears === 1 || initialYears === 2 || initialYears === 3 || initialYears === 5) ? initialYears : 3;
   const [forecastYears, setForecastYears] = useState<1 | 2 | 3 | 5>(safeInitialYears);
@@ -157,8 +159,41 @@ export const FullAstrologyReportModal: React.FC<FullAstrologyReportModalProps> =
   const [expandedTechnical, setExpandedTechnical] = useState<boolean>(false);
   const [expandedHouses, setExpandedHouses] = useState<Record<number, boolean>>({});
   const [selectedForecastIndex, setSelectedForecastIndex] = useState<number>(0);
+  const [reportStatus, setReportStatus] = useState<string>(reportId ? 'generating' : 'completed');
+  const [pollDownloadUrl, setPollDownloadUrl] = useState<string | null>(null);
 
   const reportContainerRef = useRef<HTMLDivElement>(null);
+
+  // Poll report status every 3 seconds until 'completed'
+  useEffect(() => {
+    if (!isOpen || !reportId) return;
+
+    let isMounted = true;
+    const pollStatus = async () => {
+      try {
+        const res = await fetch(`/api/store/report/status/${reportId}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (isMounted) {
+            setReportStatus(data.status);
+            if (data.downloadUrl) {
+              setPollDownloadUrl(data.downloadUrl);
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Report status polling error:', err);
+      }
+    };
+
+    pollStatus();
+    const interval = setInterval(pollStatus, 3000);
+
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, [isOpen, reportId]);
 
   // Sync report and automatically enhance with Gemini AI when kundliData or forecastYears changes
   useEffect(() => {
@@ -365,20 +400,29 @@ ${report.multiYearForecast.periods.map((p) => `${p.label}: ${p.overallPeriodThem
               <span>Print</span>
             </button>
 
-            {/* PDF Export */}
-            <button
-              onClick={handleDownloadPdf}
-              disabled={isExportingPdf}
-              className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-              title="Download Full Report as PDF"
-            >
-              {isExportingPdf ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Download className="w-3.5 h-3.5" />
-              )}
-              <span className="hidden sm:inline">PDF</span>
-            </button>
+            {/* PDF Export or Polling Generating Status */}
+            {reportId && reportStatus !== 'completed' ? (
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300 animate-pulse">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-800 shrink-0" />
+                <span className="capitalize">
+                  {reportStatus === 'paid' ? 'Payment Confirmed' : reportStatus === 'generating' ? 'Generating report...' : reportStatus}
+                </span>
+              </div>
+            ) : (
+              <button
+                onClick={handleDownloadPdf}
+                disabled={isExportingPdf}
+                className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                title="Download Full Report as PDF"
+              >
+                {isExportingPdf ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Download className="w-3.5 h-3.5" />
+                )}
+                <span className="hidden sm:inline">PDF</span>
+              </button>
+            )}
 
             {/* Close Button */}
             <button

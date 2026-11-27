@@ -31,6 +31,7 @@ import { FestivePopup } from './components/common/FestivePopup';
 import { SellerPortalRoot } from './components/store/seller/SellerPortalRoot';
 import { RequestDeletePage } from './components/user/RequestDeletePage';
 const AdminPanel = lazy(() => import('./components/store/admin/AdminPanel').then(m => ({ default: m.AdminPanel })));
+import { ThreeTempleScene } from './components/ThreeTempleScene';
 import { injectDynamicMetaTags, findRouteByTab, AppTabType } from './utils/sitemap';
 
 /**
@@ -52,6 +53,7 @@ export const TAB_SEO_SUFFIXES: Record<AppTabType, string | ((doc?: LegalDocType)
   account: 'My Account & Preferences | astronava.com',
   sitemap: 'Sitemap Directory | astronava.com',
   about: 'About Us | astronava.com',
+  '3d-temple': '3D Vedic Temple & Navagraha Orrery | astronava.com',
   legal: (doc?: LegalDocType) => {
     switch (doc) {
       case 'about':
@@ -89,6 +91,7 @@ export const TAB_SEO_LEADS: Record<AppTabType, string | ((doc?: LegalDocType) =>
   account: 'Astronava User Account & Dashboard Settings',
   sitemap: 'Directory of All Astronava Astrology Tools & Services',
   about: 'The Story & Sacred Philosophy of Astronava',
+  '3d-temple': 'Immersive 3D Vedic Temple & Celestial Navagraha Observatory',
   legal: (doc?: LegalDocType) => {
     switch (doc) {
       case 'about':
@@ -414,6 +417,10 @@ export default function App() {
       setActiveTab('home');
       return true;
     }
+    if (cleanPath === '/3d-temple' || cleanPath === '/temple' || cleanPath === '3d-temple' || cleanPath === 'temple') {
+      setActiveTab('3d-temple');
+      return true;
+    }
     if (cleanPath === '/generator' || cleanPath === '/kundli' || cleanPath === 'generator' || cleanPath === 'kundli') {
       setActiveTab('generator');
       return true;
@@ -634,6 +641,10 @@ export default function App() {
         <Suspense fallback={<LoadingFallback />}>
           {activeTab === 'home' && (
             <HomePage onSelectTab={handleTabChange} />
+          )}
+
+          {activeTab === '3d-temple' && (
+            <ThreeTempleScene onNavigateTab={handleTabChange} />
           )}
 
           {activeTab === 'horoscope' && <HoroscopeDashboard />}

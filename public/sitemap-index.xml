@@ -1,27 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://www.astronava.com/sitemap-tools.xml</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-kundli.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.astronava.com/sitemap-store.xml</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-horoscope.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.astronava.com/sitemap-reports.xml</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-matchmaking.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.astronava.com/sitemap-legal.xml</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-gemstones.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.astronava.com/sitemap-general.xml</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-numerology.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://www.astronava.com/sitemap.xml</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-tools.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-store.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-reports.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-legal.xml</loc>
+    <lastmod>2026-11-26</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://ais-dev-zxttfjvhxjhlskfajqp3e3-747336900579.asia-southeast1.run.app/sitemap-general.xml</loc>
+    <lastmod>2026-11-26</lastmod>
   </sitemap>
 </sitemapindex>

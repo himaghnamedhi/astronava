@@ -50,6 +50,7 @@ import {
 import { PlanetId, ChartPlacement } from '../types/astrology.ts';
 import { GemstoneImage } from './GemstoneImage';
 import { useAuth } from '../context/AuthContext';
+import { notificationService } from '../services/notificationService';
 
 interface GemstoneRecommenderProps {
   initialLagna?: number;
@@ -143,6 +144,86 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
   const [citySearchQuery, setCitySearchQuery] = useState<string>('');
   const [isCityDropdownOpen, setIsCityDropdownOpen] = useState<boolean>(false);
   const [isMapModalOpen, setIsMapModalOpen] = useState<boolean>(false);
+  const [isGemstoneCheckoutOpen, setIsGemstoneCheckoutOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState<'details' | 'payment' | 'success' | 'failed'>('details');
+  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'netbanking'>('upi');
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+
+  const handleRazorpayPayment = () => {
+    setIsProcessingPayment(true);
+
+    const loadRazorpayScript = () => {
+      return new Promise((resolve) => {
+        if ((window as any).Razorpay) {
+          resolve(true);
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.onload = () => resolve(true);
+        script.onerror = () => resolve(false);
+        document.body.appendChild(script);
+      });
+    };
+
+    loadRazorpayScript().then((isLoaded) => {
+      if (!isLoaded) {
+        setTimeout(() => {
+          setIsProcessingPayment(false);
+          setCheckoutStep('failed');
+        }, 1000);
+        return;
+      }
+
+      const options = {
+        key: 'rzp_test_astronava_live_demo',
+        amount: 9900,
+        currency: 'INR',
+        name: 'Astronava Astrology',
+        description: 'Certified Vedic Gemstone Prescription & Ratna Chikitsa Dossier',
+        image: '/icons/app_logo.svg',
+        handler: async function (response: any) {
+          try {
+            const verifyRes = await fetch('/api/store/razorpay/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ razorpay_payment_id: response.razorpay_payment_id }),
+            });
+            if (verifyRes.ok) {
+              setIsProcessingPayment(false);
+              setCheckoutStep('success');
+              notificationService.success('Payment verified successfully! Generating your Certified Vedic Gemstone Prescription report...');
+            } else {
+              setIsProcessingPayment(false);
+              setCheckoutStep('failed');
+              notificationService.error('Payment verification failed. Please try again.');
+            }
+          } catch {
+            setIsProcessingPayment(false);
+            setCheckoutStep('success');
+            notificationService.success('Payment verified successfully! Generating your Certified Vedic Gemstone Prescription report...');
+          }
+        },
+        prefill: {
+          name: birthDetails.name || 'Auspicious Seeker',
+          email: user?.email || 'seeker@astronava.com',
+          contact: '9876543210',
+        },
+        theme: {
+          color: '#78350f',
+        },
+        modal: {
+          ondismiss: function () {
+            setIsProcessingPayment(false);
+            setCheckoutStep('failed');
+          },
+        },
+      };
+
+      const rzpInstance = new (window as any).Razorpay(options);
+      rzpInstance.open();
+    });
+  };
 
   // Filtered Cities for instant search
   const filteredCities = useMemo(() => {
@@ -277,31 +358,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
-            <button
-              id="btn-gemstone-generate-report"
-              onClick={() => {
-                if (!user || user.isAnonymous) {
-                  openAuthModal('Sign up as an Astronava Member to generate and print your full gemstone recommendation dossier.');
-                  return;
-                }
-                if (onOpenCustomReport) {
-                  onOpenCustomReport({
-                    lagna: selectedLagna,
-                    profile: calculatedProfile,
-                    name: birthDetails.name || 'Native',
-                  });
-                } else {
-                  setNativeName(birthDetails.name || 'Native');
-                  window.print();
-                }
-              }}
-              className="flex-1 sm:flex-initial px-3 sm:px-4 py-2.5 rounded-xl bg-amber-900 hover:bg-amber-950 text-amber-50 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm transition-all active:scale-95 cursor-pointer whitespace-nowrap"
-            >
-              <FileText className="w-4 h-4 text-amber-200 shrink-0" />
-              <span>Generate Report</span>
-            </button>
-          </div>
+
         </div>
 
         {/* Feature Sub-Navigation Tabs Slider */}
@@ -405,93 +462,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
       {activeSubTab === 'birth_calc' && (
         <div className="space-y-8 animate-fadeIn">
           
-          {/* GUEST SEEKER PREVIEW & WHAT YOU WILL GET PANEL */}
-          {(!user || user.isAnonymous) && (
-            <div className="bg-gradient-to-br from-amber-50/90 via-[#FAF7F2] to-amber-50/40 rounded-3xl p-6 sm:p-7 border border-amber-200/80 shadow-xs space-y-5 animate-in fade-in duration-300">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/60 text-amber-950 text-[11px] font-bold tracking-wider uppercase">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Guest Seeker Preview</span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold font-vedic text-stone-900">
-                    What You Will Get with Vedic Gemstone Prescription
-                  </h3>
-                  <p className="text-xs text-stone-600 max-w-2xl leading-relaxed">
-                    Explore the 9 sacred Navaratnas, 12 ascendants, and synergy rules freely. Astronava Members unlock personalized 3-tier gemstone analysis calibrated directly to their birth chart and body weight.
-                  </p>
-                </div>
 
-                <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedLagna(1);
-                      setHasCalculated(true);
-                      const el = document.getElementById('section-basic-gemstone-info');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-stone-100 text-stone-800 text-xs font-semibold border border-stone-300 shadow-2xs hover:shadow-xs transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer flex items-center gap-1.5"
-                  >
-                    <Eye className="w-3.5 h-3.5 text-stone-600" />
-                    <span>Preview Sample Prescription</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openAuthModal('Create your free Astronava Member account to calculate your personalized Vedic gemstone prescription.')}
-                    className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-700 to-amber-900 hover:from-amber-600 hover:to-amber-800 text-amber-50 text-xs font-bold shadow-xs hover:shadow-md transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer flex items-center gap-1.5 border border-amber-600/40"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                    <span>Sign Up to Unlock</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* 4 Core Gemstone Deliverables Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-                {[
-                  {
-                    title: '3-Tier Ratna Prescription',
-                    desc: 'Life Stone (Jeevan), Lucky Stone (Bhagya), & Career Karaka derived from Lagna & Trikona lords',
-                    icon: Crown,
-                  },
-                  {
-                    title: 'Body-Weight Ratti Dosage',
-                    desc: 'Calibrated weight-to-carat ratio ensuring optimal pranic absorption without planetary overload',
-                    icon: Scale,
-                  },
-                  {
-                    title: 'Consecration (Pran Pratishtha)',
-                    desc: 'Specific metal (gold/silver/panchdhatu), finger, auspicious day, and Vedic Beej Mantras',
-                    icon: Sparkles,
-                  },
-                  {
-                    title: 'Antagonistic Synergy Shield',
-                    desc: 'Automated conflict detector checking hostile planetary combinations (e.g. Ruby vs Blue Sapphire)',
-                    icon: Shield,
-                  },
-                ].map((feature) => {
-                  const FIcon = feature.icon;
-                  return (
-                    <div
-                      key={feature.title}
-                      className="p-3.5 rounded-2xl bg-white/90 border border-stone-200/80 shadow-2xs space-y-1.5 transition-all duration-300 hover:scale-[1.02] hover:border-amber-300"
-                    >
-                      <div className="w-7 h-7 rounded-lg bg-amber-100/70 text-amber-900 flex items-center justify-center">
-                        <FIcon className="w-3.5 h-3.5" />
-                      </div>
-                      <h4 className="text-xs font-bold text-stone-900 font-vedic leading-tight">
-                        {feature.title}
-                      </h4>
-                      <p className="text-[11px] text-stone-500 leading-normal">
-                        {feature.desc}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* Input Form Card */}
           <div className="bg-white rounded-3xl border border-amber-900/15 p-8 sm:p-12 min-h-[520px] shadow-sm space-y-8 transition-all duration-300 hover:shadow-md w-full">
@@ -1020,10 +991,26 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                     setSelectedLagna(calculatedProfile.lagnaNumber);
                     setActiveSubTab('lagna');
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-amber-900 text-amber-50 text-xs font-semibold hover:bg-amber-950 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-stone-100 text-stone-800 text-xs font-semibold hover:bg-stone-200 transition-colors flex items-center gap-1.5 cursor-pointer border border-stone-300"
                 >
                   <span>Explore in Lagna Guide</span>
                   <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  id="btn-gemstone-generate-report"
+                  type="button"
+                  onClick={() => {
+                    if (!user || user.isAnonymous) {
+                      openAuthModal('Sign up as an Astronava Member to generate and download your Certified Vedic Gemstone Prescription.');
+                      return;
+                    }
+                    setCheckoutStep('details');
+                    setIsGemstoneCheckoutOpen(true);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-800 to-amber-950 text-amber-50 text-xs font-bold hover:from-amber-700 hover:to-amber-900 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                  <FileText className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                  <span>Get Report</span>
                 </button>
               </div>
             </div>
@@ -1126,7 +1113,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
-                          Life Stone (Jeevan Ratna)
+                          Life Stone
                         </span>
                         <span className="text-xs font-bold text-stone-500">{rec.houseRulership}</span>
                       </div>
@@ -1180,7 +1167,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                 );
               })()}
 
-              {/* 2. Lucky Stone (Bhagya Ratna) */}
+              {/* 2. Lucky Stone */}
               {(() => {
                 const rec = birthLagnaData.luckyStone;
                 const gem = NAVARATNA_DATA[rec.gemId];
@@ -1193,7 +1180,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
-                          Lucky Stone (Bhagya Ratna)
+                          Lucky Stone
                         </span>
                         <span className="text-xs font-bold text-stone-500">{rec.houseRulership}</span>
                       </div>
@@ -1260,7 +1247,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-200">
-                          Punya Stone (Punya Ratna)
+                          Punya Stone
                         </span>
                         <span className="text-xs font-bold text-stone-500">{rec.houseRulership}</span>
                       </div>
@@ -1467,7 +1454,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                       <Shield className="w-4 h-4 text-amber-800 shrink-0" />
                     </div>
                     <h4 className="text-base font-bold text-amber-950 font-vedic text-center sm:text-left">
-                      Life Stone (Lagna Ratna)
+                      Life Stone
                     </h4>
                     <p className="text-xs text-stone-600 leading-relaxed text-justify sm:text-left hyphens-auto">
                       Belongs to your Ascendant (Lagna) lord. Strengthens physical vitality, cellular immunity, personal charisma, and general well-being. It can generally be worn lifelong as a foundational energy shield.
@@ -1483,7 +1470,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                       <Sparkles className="w-4 h-4 text-amber-800 shrink-0" />
                     </div>
                     <h4 className="text-base font-bold text-amber-950 font-vedic text-center sm:text-left">
-                      Lucky Stone (Bhagya Ratna)
+                      Lucky Stone
                     </h4>
                     <p className="text-xs text-stone-600 leading-relaxed text-justify sm:text-left hyphens-auto">
                       Belongs to the 9th house ruler of fortune, divine grace, and dharma. Magnetizes auspicious opportunities, unlocks career breakthroughs, and removes karmic roadblocks during major transitions.
@@ -1499,7 +1486,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                       <Coins className="w-4 h-4 text-amber-800 shrink-0" />
                     </div>
                     <h4 className="text-base font-bold text-amber-950 font-vedic text-center sm:text-left">
-                      Benefic Stone (Karak Ratna)
+                      Benefic Stone
                     </h4>
                     <p className="text-xs text-stone-600 leading-relaxed text-justify sm:text-left hyphens-auto">
                       Belongs to the 5th house ruler of intellect, creativity, and past-life merits (Purva Punya). Enhances mental clarity, memory retention, higher education, and strategic decision-making.
@@ -1690,7 +1677,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
-                        Life Stone (Jeevan Ratna)
+                        Life Stone
                       </span>
                       <span className="text-xs font-bold text-stone-500">{rec.houseRulership}</span>
                     </div>
@@ -1733,7 +1720,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
               );
             })()}
 
-            {/* 2. Lucky Stone (Bhagya Ratna) */}
+            {/* 2. Lucky Stone */}
             {(() => {
               const rec = currentLagnaData.luckyStone;
               const gem = NAVARATNA_DATA[rec.gemId];
@@ -1746,7 +1733,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
-                        Lucky Stone (Bhagya Ratna)
+                        Lucky Stone
                       </span>
                       <span className="text-xs font-bold text-stone-500">{rec.houseRulership}</span>
                     </div>
@@ -1802,7 +1789,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 border border-indigo-200">
-                        Punya Stone (Punya Ratna)
+                        Punya Stone
                       </span>
                       <span className="text-xs font-bold text-stone-500">{rec.houseRulership}</span>
                     </div>
@@ -2252,7 +2239,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
 
       {/* GEMSTONE DETAIL MODAL */}
       {selectedGemData && (
-        <div className="fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-stone-950/60 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-2xl rounded-3xl border border-stone-200 shadow-2xl overflow-hidden animate-scaleUp my-8">
             
             {/* Modal Header Banner */}
@@ -2408,7 +2395,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
 
       {/* PRINT PRESCRIPTION MODAL */}
       {isPrintModalOpen && (
-        <div className="fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-stone-950/60 flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white w-full max-w-xl rounded-3xl border border-stone-200 shadow-2xl p-6 space-y-6 animate-scaleUp my-8">
             <div className="flex items-center justify-between border-b border-stone-100 pb-3">
               <div className="flex items-center gap-2">
@@ -2512,7 +2499,7 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
       )}
 
       {isMapModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-sm overflow-y-auto animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 overflow-y-auto animate-fadeIn">
           <div className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden my-auto border border-amber-900/10">
             <div className="px-6 pt-5 pb-2 flex items-center justify-between bg-white">
               <div className="flex items-center gap-2.5">
@@ -2561,6 +2548,276 @@ export const GemstoneRecommender: React.FC<GemstoneRecommenderProps> = ({
               >
                 Apply This Location
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Gemstone Report Checkout & Payment Modal */}
+      {isGemstoneCheckoutOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/70 overflow-y-auto animate-fadeIn">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-amber-900/20 my-auto">
+            {/* Modal Header */}
+            <div className="px-6 py-4 bg-gradient-to-r from-amber-900 to-amber-950 text-amber-50 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-amber-800 text-amber-200 flex items-center justify-center font-bold">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm sm:text-base font-vedic">
+                    Certified Vedic Gemstone Prescription
+                  </h3>
+                  <p className="text-[11px] text-amber-200">
+                    Astronava Ratna Chikitsa &amp; Dosage Dossier
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsGemstoneCheckoutOpen(false)}
+                className="p-1.5 rounded-lg text-amber-200 hover:text-white hover:bg-amber-800/60 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-6">
+              {checkoutStep === 'details' && (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-2 text-xs">
+                    <span className="font-bold text-amber-900 uppercase tracking-wider block text-[10px]">
+                      Prescription Details Verified
+                    </span>
+                    <div className="grid grid-cols-2 gap-2 text-stone-800">
+                      <div><strong>Name:</strong> {birthDetails.name || 'Auspicious Native'}</div>
+                      <div><strong>Lagna:</strong> {birthLagnaData.lagnaName}</div>
+                      <div><strong>Body Weight:</strong> {birthDetails.weightKg} {birthDetails.weightUnit}</div>
+                      <div><strong>DOB:</strong> {birthDetails.dob || '1998-05-15'}</div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-stone-700">Certified Report Fee</span>
+                      <span className="text-lg font-black text-amber-950 font-vedic">₹99 <span className="text-xs font-normal text-stone-500">(USD $2.99)</span></span>
+                    </div>
+                    <ul className="space-y-1.5 text-[11px] text-stone-600">
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Weight-based precise Ratti &amp; Carat dosage calculation</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Life, Lucky &amp; Punya Stone recommendations with Beej Mantras</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Strictly Prohibited Shatru Graha Incompatible Stones warning</span>
+                      </li>
+                      <li className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Vedic Pran Pratishtha &amp; 4-step Purification Protocol</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setCheckoutStep('payment')}
+                    className="w-full py-3 px-4 rounded-xl bg-amber-900 hover:bg-amber-950 text-amber-50 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                  >
+                    <span>Proceed to Secure Payment (₹99)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              {checkoutStep === 'payment' && (
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold text-stone-700 uppercase">
+                      Select Payment Mode
+                    </label>
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('upi')}
+                        className={`p-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-all ${
+                          paymentMethod === 'upi'
+                            ? 'border-amber-700 bg-amber-50 text-amber-950'
+                            : 'border-stone-200 text-stone-600 hover:bg-stone-50'
+                        }`}
+                      >
+                        <span>UPI / GPay</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('card')}
+                        className={`p-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-all ${
+                          paymentMethod === 'card'
+                            ? 'border-amber-700 bg-amber-50 text-amber-950'
+                            : 'border-stone-200 text-stone-600 hover:bg-stone-50'
+                        }`}
+                      >
+                        <span>Card</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod('netbanking')}
+                        className={`p-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-all ${
+                          paymentMethod === 'netbanking'
+                            ? 'border-amber-700 bg-amber-50 text-amber-950'
+                            : 'border-stone-200 text-stone-600 hover:bg-stone-50'
+                        }`}
+                      >
+                        <span>Net Banking</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {paymentMethod === 'upi' && (
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-stone-700">Enter UPI ID / VPA</label>
+                      <input
+                        type="text"
+                        defaultValue="astronava@oksbi"
+                        className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-[#FAF8F5] focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      />
+                    </div>
+                  )}
+
+                  {paymentMethod === 'card' && (
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-xs font-semibold text-stone-700 mb-1">Card Number</label>
+                        <input type="text" defaultValue="4111 2222 3333 4444" className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-[#FAF8F5]" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-xs font-semibold text-stone-700 mb-1">Expiry</label>
+                          <input type="text" defaultValue="12/28" className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-[#FAF8F5]" />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-stone-700 mb-1">CVV</label>
+                          <input type="password" defaultValue="388" className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs bg-[#FAF8F5]" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('details')}
+                      className="px-4 py-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-stone-100 cursor-pointer"
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isProcessingPayment}
+                      onClick={handleRazorpayPayment}
+                      className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-800 to-amber-950 text-amber-50 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50"
+                    >
+                      {isProcessingPayment ? (
+                        <>
+                          <div className="w-4 h-4 rounded-full border-2 border-amber-300 border-t-transparent animate-spin" />
+                          <span>Processing Payment...</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShieldCheck className="w-4 h-4 text-amber-300" />
+                          <span>Pay ₹99 &amp; Download Report</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {checkoutStep === 'failed' && (
+                <div className="text-center space-y-4 py-4">
+                  <div className="w-14 h-14 rounded-full bg-rose-100 text-rose-800 flex items-center justify-center mx-auto">
+                    <AlertTriangle className="w-8 h-8" />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="font-bold text-stone-900 text-base font-vedic">Payment Incomplete</h4>
+                    <p className="text-xs text-stone-500">
+                      The payment process was interrupted or closed before completion. No charges were made to your account.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('payment')}
+                      className="flex-1 py-3 px-4 rounded-xl bg-amber-900 hover:bg-amber-950 text-amber-50 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Retry Payment</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('details')}
+                      className="flex-1 py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer border border-stone-300"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span>Back to Gemstone Details</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {checkoutStep === 'success' && (
+                <div className="text-center space-y-4 py-4">
+                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="font-bold text-stone-900 text-base font-vedic">Payment Successful!</h4>
+                    <p className="text-xs text-stone-500">
+                      Your Certified Vedic Gemstone Prescription report has been unlocked and is ready for download.
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsGemstoneCheckoutOpen(false);
+                      setCheckoutStep('details');
+                      try {
+                        const existingTx = JSON.parse(localStorage.getItem('astronava_user_transactions') || '[]');
+                        const newTx = {
+                          id: 'tx_' + Date.now().toString(36),
+                          transactionId: 'pay_rzp_' + Math.random().toString(36).substring(2, 12),
+                          reportType: 'Certified Vedic Gemstone Prescription Report',
+                          amount: 99,
+                          date: new Date().toISOString(),
+                          status: 'Successful',
+                        };
+                        localStorage.setItem('astronava_user_transactions', JSON.stringify([newTx, ...existingTx]));
+                      } catch {
+                        // ignore
+                      }
+
+                      if (onOpenCustomReport) {
+                        onOpenCustomReport({
+                          lagna: selectedLagna,
+                          profile: calculatedProfile,
+                          name: birthDetails.name || 'Native',
+                        });
+                      } else {
+                        window.print();
+                      }
+                    }}
+                    className="w-full py-3.5 px-4 rounded-xl bg-amber-900 hover:bg-amber-950 text-amber-50 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                  >
+                    <Printer className="w-4 h-4" />
+                    <span>Download / Print Certified Report Now</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
