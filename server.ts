@@ -19,6 +19,8 @@ import { calculateVedAstroMatch } from './src/data/vedicMatchCalculator.ts';
 import { astrologyApiRouter } from './src/server/astrologyRoutes.ts';
 import { adminApiRouter } from './src/server/adminApiRoutes.ts';
 import { recordApiLog, validateApiKey } from './src/server/apiKeyStore.ts';
+import { wooCommerceRouter } from './src/server/wooCommerceRoutes.ts';
+import { translateAstrologicalText } from './src/server/geminiTranslation.ts';
 
 dotenv.config();
 
@@ -76,6 +78,7 @@ async function startServer() {
   app.use('/api/store/orders', storeActionLimiter);
   app.use('/api/store/coupons', storeActionLimiter);
   app.use('/api/store', storeRouter);
+  app.use('/wp-json/wc/v3', wooCommerceRouter);
   app.use('/api/admin/api', adminApiRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api/horoscope/generate', aiRateLimiter);
@@ -237,6 +240,21 @@ async function startServer() {
     } catch (error: any) {
       console.error('AI Summary generation failed:', error);
       res.status(500).json({ error: error.message || 'Failed to generate AI summary' });
+    }
+  });
+
+  // AI Astrological Text Translation Endpoint (for 22 official Indian languages)
+  app.post('/api/ai/translate', aiRateLimiter, async (req, res) => {
+    try {
+      const { text, targetLanguage } = req.body;
+      if (!text || typeof text !== 'string') {
+        return res.status(400).json({ error: 'Text is required for translation' });
+      }
+      const translated = await translateAstrologicalText(text, targetLanguage || 'en');
+      res.json({ translatedText: translated });
+    } catch (error: any) {
+      console.error('AI Translation failed:', error);
+      res.status(500).json({ error: error.message || 'Failed to translate text' });
     }
   });
 

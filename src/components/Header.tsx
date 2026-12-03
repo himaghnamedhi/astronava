@@ -23,6 +23,8 @@ import { ChartStyle } from '../types/astrology.ts';
 import { useAuth } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext.tsx';
 import { AppTabType } from '../utils/sitemap';
+import { Globe } from 'lucide-react';
+import { INDIAN_LANGUAGES, IndianLanguage } from '../utils/languages.ts';
 
 interface HeaderProps {
   activeTab: AppTabType;
@@ -51,8 +53,14 @@ export const Header: React.FC<HeaderProps> = ({
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [serviceSearch, setServiceSearch] = useState('');
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(() => {
+    return localStorage.getItem('astronava_lang') || 'en';
+  });
+
   const dropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
+  const langDropdownRef = useRef<HTMLDivElement>(null);
 
   const { user, openAuthModal, signOut } = useAuth();
   const { navigateToAdmin, cartCount, openCart } = useStore();
@@ -68,6 +76,9 @@ export const Header: React.FC<HeaderProps> = ({
       }
       if (userDropdownRef.current && !userDropdownRef.current.contains(e.target as Node)) {
         setUserDropdownOpen(false);
+      }
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target as Node)) {
+        setLangDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleOutsideClick);
@@ -330,8 +341,58 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </nav>
 
-          {/* Quick Actions (Mobile Search, User Dropdown or Sign In) */}
+          {/* Quick Actions (Language Selector + Mobile Search + Cart + User) */}
           <div className="flex items-center gap-2 shrink-0">
+            {/* 22 Indian Languages Selector Dropdown */}
+            <div className="relative" ref={langDropdownRef}>
+              <button
+                type="button"
+                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
+                className="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                title="Select Indian Official Language"
+              >
+                <Globe className="w-3.5 h-3.5 text-amber-800" />
+                <span className="hidden md:inline font-bold">
+                  {INDIAN_LANGUAGES.find((l) => l.code === selectedLanguage)?.nativeName || 'English'}
+                </span>
+                <span className="md:hidden font-mono uppercase">{selectedLanguage}</span>
+              </button>
+
+              {langDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-stone-200 p-2 z-50 animate-fadeIn max-h-96 overflow-y-auto no-scrollbar">
+                  <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-stone-400 border-b border-stone-100">
+                    22 Official Indian Languages (+ English)
+                  </div>
+                  <div className="py-1 space-y-0.5">
+                    {INDIAN_LANGUAGES.map((lang) => {
+                      const isSelected = selectedLanguage === lang.code;
+                      return (
+                        <button
+                          key={lang.code}
+                          onClick={() => {
+                            setSelectedLanguage(lang.code);
+                            localStorage.setItem('astronava_lang', lang.code);
+                            setLangDropdownOpen(false);
+                            window.dispatchEvent(new CustomEvent('astronava-lang-change', { detail: lang.code }));
+                          }}
+                          className={`w-full px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-amber-900 text-white shadow-2xs'
+                              : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
+                          }`}
+                        >
+                          <div>
+                            <span className="font-bold">{lang.nativeName}</span>
+                          </div>
+                          {isSelected && <span className="text-[10px] font-mono bg-amber-800 px-1.5 py-0.5 rounded text-amber-100">Active</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {/* Mobile Search Button */}
             <button
               id="btn-mobile-search"
